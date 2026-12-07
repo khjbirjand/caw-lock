@@ -1,0 +1,17 @@
+{
+  "name": "caw-lock",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "compile": "npx hardhat compile",
+    "test": "npx hardhat test"
+  },
+  "devDependencies": {
+    "@nomicfoundation/hardhat-ethers": "^3.0.0",
+    "ethers": "^6.13.0",
+    "hardhat": "^2.22.0",
+    "chai": "^4.3.0",
+    "@nomicfoundation/hardhat-chai-matchers": "^2.0.0"
+  }
+}
