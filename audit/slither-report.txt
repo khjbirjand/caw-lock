@@ -1,0 +1,128 @@
+########## caw-bounty / CawBounty.sol ##########
+Multiple frameworks detected: solc, Solc-json. Using solc (highest priority). Use --compile-force-framework to override.
+'solc --version' running
+'solc contracts/CawBounty.sol --combined-json abi,ast,bin,bin-runtime,srcmap,srcmap-runtime,userdoc,devdoc,hashes --allow-paths .,/home/hatch/workspace/caw-projects/caw-bounty/contracts' running
+INFO:Detectors:
+Detector: timestamp
+CawBounty.createTask(string,uint256,uint256) (contracts/CawBounty.sol#61-80) uses timestamp for comparisons
+	Dangerous comparisons:
+	- require(bool,string)(deadline > block.timestamp,deadline past) (contracts/CawBounty.sol#68)
+CawBounty.submitWork(uint256,string) (contracts/CawBounty.sol#82-91) uses timestamp for comparisons
+	Dangerous comparisons:
+	- require(bool,string)(block.timestamp <= t.deadline,deadline passed) (contracts/CawBounty.sol#86)
+CawBounty.approveSubmission(uint256,uint256) (contracts/CawBounty.sol#93-104) uses timestamp for comparisons
+	Dangerous comparisons:
+	- require(bool,string)(block.timestamp <= t.deadline,deadline passed) (contracts/CawBounty.sol#98)
+CawBounty.reclaimAfterDeadline(uint256) (contracts/CawBounty.sol#119-128) uses timestamp for comparisons
+	Dangerous comparisons:
+	- require(bool,string)(block.timestamp > t.deadline,deadline not passed) (contracts/CawBounty.sol#124)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#block-timestamp
+INFO:Slither:contracts/CawBounty.sol analyzed (2 contracts with 102 detectors), 4 result(s) found
+########## caw-tips / CawTips.sol ##########
+Multiple frameworks detected: solc, Solc-json. Using solc (highest priority). Use --compile-force-framework to override.
+'solc --version' running
+'solc contracts/CawTips.sol --combined-json abi,ast,bin,bin-runtime,srcmap,srcmap-runtime,userdoc,devdoc,hashes --allow-paths .,/home/hatch/workspace/caw-projects/caw-tips/contracts' running
+INFO:Slither:contracts/CawTips.sol analyzed (3 contracts with 102 detectors), 0 result(s) found
+########## caw-polls / CawPolls.sol ##########
+Multiple frameworks detected: solc, Solc-json. Using solc (highest priority). Use --compile-force-framework to override.
+'solc --version' running
+'solc contracts/CawPolls.sol --combined-json abi,ast,bin,bin-runtime,srcmap,srcmap-runtime,userdoc,devdoc,hashes --allow-paths .,/home/hatch/workspace/caw-projects/caw-polls/contracts' running
+INFO:Detectors:
+Detector: timestamp
+CawPolls.vote(uint256,uint256) (contracts/CawPolls.sol#88-105) uses timestamp for comparisons
+	Dangerous comparisons:
+	- require(bool,string)(block.timestamp < p.deadline,poll closed) (contracts/CawPolls.sol#91)
+	- require(bool,string)(msg.sender != p.creator,creator cannot vote) (contracts/CawPolls.sol#92)
+	- require(bool,string)(option < p.options.length,bad option) (contracts/CawPolls.sol#94)
+CawPolls.isOpen(uint256) (contracts/CawPolls.sol#130-133) uses timestamp for comparisons
+	Dangerous comparisons:
+	- block.timestamp < polls[pollId].deadline (contracts/CawPolls.sol#132)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#block-timestamp
+INFO:Slither:contracts/CawPolls.sol analyzed (2 contracts with 102 detectors), 2 result(s) found
+########## caw-pay / CawPay.sol ##########
+Multiple frameworks detected: solc, Solc-json. Using solc (highest priority). Use --compile-force-framework to override.
+'solc --version' running
+'solc contracts/CawPay.sol --combined-json abi,ast,bin,bin-runtime,srcmap,srcmap-runtime,userdoc,devdoc,hashes --allow-paths .,/home/hatch/workspace/caw-projects/caw-pay/contracts' running
+INFO:Detectors:
+Detector: timestamp
+CawPay.payInvoice(uint256) (contracts/CawPay.sol#95-117) uses timestamp for comparisons
+	Dangerous comparisons:
+	- require(bool,string)(! inv.paid,already paid) (contracts/CawPay.sol#98)
+	- require(bool,string)(! inv.cancelled,cancelled) (contracts/CawPay.sol#99)
+	- require(bool,string)(block.timestamp <= inv.deadline,expired) (contracts/CawPay.sol#100)
+	- require(bool,string)(caw.transferFrom(msg.sender,inv.seller,sellerAmount),seller payment failed) (contracts/CawPay.sol#107)
+	- require(bool,string)(caw.transferFrom(msg.sender,inv.referrer,referrerAmount),referrer payment failed) (contracts/CawPay.sol#110)
+	- require(bool,string)(caw.transferFrom(msg.sender,inv.seller,inv.amount - sellerAmount),remainder failed) (contracts/CawPay.sol#113)
+CawPay.cancelInvoice(uint256) (contracts/CawPay.sol#119-127) uses timestamp for comparisons
+	Dangerous comparisons:
+	- require(bool,string)(msg.sender == inv.seller,not seller) (contracts/CawPay.sol#122)
+	- require(bool,string)(! inv.paid,already paid) (contracts/CawPay.sol#123)
+	- require(bool,string)(! inv.cancelled,already cancelled) (contracts/CawPay.sol#124)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#block-timestamp
+INFO:Slither:contracts/CawPay.sol analyzed (2 contracts with 102 detectors), 2 result(s) found
+########## caw-raffle / CawRaffle.sol ##########
+Multiple frameworks detected: solc, Solc-json. Using solc (highest priority). Use --compile-force-framework to override.
+'solc --version' running
+'solc contracts/CawRaffle.sol --combined-json abi,ast,bin,bin-runtime,srcmap,srcmap-runtime,userdoc,devdoc,hashes --allow-paths .,/home/hatch/workspace/caw-projects/caw-raffle/contracts' running
+INFO:Detectors:
+Detector: weak-prng
+CawRaffle.drawWinner() (contracts/CawRaffle.sol#76-90) uses a weak PRNG: "index = seed % totalTickets (contracts/CawRaffle.sol#82)" 
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#weak-PRNG
+INFO:Detectors:
+Detector: reentrancy-no-eth
+Reentrancy in CawRaffle.buyTickets(uint256) (contracts/CawRaffle.sol#56-67):
+	External calls:
+	- require(bool,string)(caw.transferFrom(msg.sender,address(this),cost),payment failed) (contracts/CawRaffle.sol#61)
+	State variables written after the call(s):
+	- totalTickets += count (contracts/CawRaffle.sol#65)
+	CawRaffle.totalTickets (contracts/CawRaffle.sol#30) can be used in cross function reentrancies:
+	- CawRaffle.totalTickets (contracts/CawRaffle.sol#30)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#reentrancy-vulnerabilities-2
+INFO:Detectors:
+Detector: reentrancy-benign
+Reentrancy in CawRaffle.buyTickets(uint256) (contracts/CawRaffle.sol#56-67):
+	External calls:
+	- require(bool,string)(caw.transferFrom(msg.sender,address(this),cost),payment failed) (contracts/CawRaffle.sol#61)
+	State variables written after the call(s):
+	- entries.push(msg.sender) (contracts/CawRaffle.sol#63)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#reentrancy-vulnerabilities-3
+INFO:Detectors:
+Detector: timestamp
+CawRaffle.constructor(address,uint256,uint256,address) (contracts/CawRaffle.sol#45-54) uses timestamp for comparisons
+	Dangerous comparisons:
+	- require(bool,string)(_endTime > block.timestamp,end in past) (contracts/CawRaffle.sol#48)
+CawRaffle.buyTickets(uint256) (contracts/CawRaffle.sol#56-67) uses timestamp for comparisons
+	Dangerous comparisons:
+	- require(bool,string)(block.timestamp < endTime,raffle closed) (contracts/CawRaffle.sol#57)
+CawRaffle.drawWinner() (contracts/CawRaffle.sol#76-90) uses timestamp for comparisons
+	Dangerous comparisons:
+	- require(bool,string)(block.timestamp >= endTime,not ended) (contracts/CawRaffle.sol#77)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#block-timestamp
+INFO:Detectors:
+Detector: cache-array-length
+Loop condition i < entries.length (contracts/CawRaffle.sol#94) should use cached array length instead of referencing `length` member of the storage array.
+ Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#cache-array-length
+INFO:Slither:contracts/CawRaffle.sol analyzed (2 contracts with 102 detectors), 7 result(s) found
+########## caw-lock / CawLock.sol ##########
+Multiple frameworks detected: solc, Solc-json. Using solc (highest priority). Use --compile-force-framework to override.
+'solc --version' running
+'solc contracts/CawLock.sol --combined-json abi,ast,bin,bin-runtime,srcmap,srcmap-runtime,userdoc,devdoc,hashes --allow-paths .,/home/hatch/workspace/caw-projects/caw-lock/contracts' running
+INFO:Detectors:
+Detector: reentrancy-benign
+Reentrancy in CawLock.lock(uint256,uint256) (contracts/CawLock.sol#57-70):
+	External calls:
+	- require(bool,string)(caw.transferFrom(msg.sender,address(this),amount),lock failed) (contracts/CawLock.sol#60)
+	State variables written after the call(s):
+	- locks[lockId] = Lock({owner:msg.sender,amount:amount,unlockTime:unlockTime,withdrawn:false}) (contracts/CawLock.sol#63-68)
+	- nextLockId ++ (contracts/CawLock.sol#62)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#reentrancy-vulnerabilities-3
+INFO:Detectors:
+Detector: timestamp
+CawLock.lock(uint256,uint256) (contracts/CawLock.sol#57-70) uses timestamp for comparisons
+	Dangerous comparisons:
+	- require(bool,string)(unlockTime > block.timestamp,unlock in past) (contracts/CawLock.sol#59)
+CawLock.withdraw(uint256) (contracts/CawLock.sol#77-91) uses timestamp for comparisons
+	Dangerous comparisons:
+	- block.timestamp < l.unlockTime (contracts/CawLock.sol#84)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#block-timestamp
+INFO:Slither:contracts/CawLock.sol analyzed (2 contracts with 102 detectors), 3 result(s) found
