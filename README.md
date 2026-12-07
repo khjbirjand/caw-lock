@@ -10,7 +10,7 @@ We ran **Slither 0.11.6** (Trail of Bits' free static analyzer) on `contracts/Ca
 - `reentrancy-benign` — state written after an external call in `lock()`; **mitigated** — every fund-moving function carries an inline `nonReentrant` guard.
 - `timestamp` — unlock times use `block.timestamp` by design (unlock times are days away; a shift of seconds changes nothing).
 
-Full report: [`../audit-free/slither-report.txt`](../audit-free/slither-report.txt) · Triage and audit-submission pack: [`../audit-free/AUDIT-PREP.md`](../audit-free/AUDIT-PREP.md)
+Full report: [`audit/slither-report.txt`](audit/slither-report.txt) · Triage and audit-submission pack: [`audit/AUDIT-PREP.md`](audit/AUDIT-PREP.md)
 
 ⚠️ **This is a machine check, not a human audit — nothing here may be presented as audited.**
 
